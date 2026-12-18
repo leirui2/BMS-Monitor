@@ -37,14 +37,64 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import de.drick.bmsmonitor.R
 import de.drick.bmsmonitor.bluetooth.BluetoothLeConnectionService
 import de.drick.bmsmonitor.bms_adapter.BmsInfo
 import de.drick.bmsmonitor.bms_adapter.GeneralCellInfo
 import de.drick.bmsmonitor.bms_adapter.GeneralDeviceInfo
 import de.drick.bmsmonitor.bms_adapter.MonitorService
+
+@Composable
+private fun localizedBalanceState(raw: String): String {
+    val match = remember(raw) {
+        Regex("^(Off|On|Charging|Discharging|Balancing)(?: (.+))?$").matchEntire(raw)
+    } ?: return raw
+    val stateRes = when (match.groupValues[1]) {
+        "Off" -> R.string.state_off
+        "On" -> R.string.state_on
+        "Charging" -> R.string.balance_state_charging
+        "Discharging" -> R.string.balance_state_discharging
+        "Balancing" -> R.string.balance_state_balancing
+        else -> null
+    }
+    val state = if (stateRes != null) stringResource(stateRes) else match.groupValues[1]
+    val rest = match.groupValues[2]
+    return if (rest.isBlank()) state else "$state $rest"
+}
+
+private fun bmsErrorResource(raw: String): Int? = when (raw) {
+    "Charge over temperature" -> R.string.bms_error_charge_over_temp
+    "Charge under temperature" -> R.string.bms_error_charge_under_temp
+    "CPU AUX Anomaly" -> R.string.bms_error_cpu_aux_anomaly
+    "Cell under voltage" -> R.string.bms_error_cell_under_voltage
+    "Error 0x00 0x10" -> R.string.bms_error_0x0010
+    "Error 0x00 0x20" -> R.string.bms_error_0x0020
+    "Error 0x00 0x40" -> R.string.bms_error_0x0040
+    "Error 0x00 0x80" -> R.string.bms_error_0x0080
+    "Sample-wire resistance too large" -> R.string.bms_error_sample_wire_resistance
+    "Error 0x02 0x00" -> R.string.bms_error_0x0200
+    "Cell count is not equal to settings" -> R.string.bms_error_cell_count
+    "Current sensor anomaly" -> R.string.bms_error_current_sensor_anomaly
+    "Cell over voltage" -> R.string.bms_error_cell_over_voltage
+    "Error 0x20 0x00" -> R.string.bms_error_0x2000
+    "Charge over current protection" -> R.string.bms_error_charge_over_current
+    "Error 0x80 0x00" -> R.string.bms_error_0x8000
+    else -> null
+}
+
+@Composable
+private fun localizedBmsErrors(errors: List<String>): String {
+    val localized = mutableListOf<String>()
+    for (error in errors) {
+        val resId = bmsErrorResource(error)
+        localized += if (resId != null) stringResource(resId) else error
+    }
+    return localized.joinToString(", ")
+}
 
 @Composable
 fun BatteryDetailScreen(
@@ -118,8 +168,14 @@ fun BatteryViewNullable(
         }
     } else {
         Column(modifier) {
-            Text("Connection state: ${connectionState.name}")
-            Text("No values received yet.")
+            val connectionText = when (connectionState) {
+                BluetoothLeConnectionService.State.Connected -> stringResource(R.string.connection_state_connected)
+                BluetoothLeConnectionService.State.Connecting -> stringResource(R.string.connection_state_connecting)
+                BluetoothLeConnectionService.State.Disconnecting -> stringResource(R.string.connection_state_disconnecting)
+                BluetoothLeConnectionService.State.Disconnected -> stringResource(R.string.connection_state_disconnected)
+            }
+            Text(stringResource(R.string.connection_state_label, connectionText))
+            Text(stringResource(R.string.no_values_received))
         }
     }
 }
@@ -144,7 +200,11 @@ fun BatteryButtonBar(
             modifier = Modifier,
             onClick = onRecordingToggle
         ) {
-            val text = if (isRecording) { "Stop recording" } else { "Start recording" }
+            val text = if (isRecording) {
+                stringResource(R.string.stop_recording)
+            } else {
+                stringResource(R.string.start_recording)
+            }
             Text(text)
         }
         Spacer(Modifier.weight(1f))
@@ -155,7 +215,7 @@ fun BatteryButtonBar(
             val icon = if (isMarked) Icons.Default.Star else Icons.Default.StarOutline
             Icon(
                 imageVector = icon,
-                contentDescription = "Mark / Unmark device"
+                contentDescription = stringResource(R.string.mark_unmark_device)
             )
         }
         Spacer(Modifier.weight(1f))
@@ -169,7 +229,7 @@ fun BatteryButtonBar(
             }
             Icon(
                 imageVector = icon,
-                contentDescription = "Mode switch"
+                contentDescription = stringResource(R.string.mode_switch)
             )
         }
         Spacer(Modifier.weight(.5f))
@@ -240,13 +300,13 @@ fun BatteryView(
         Box(Modifier.fillMaxWidth()) {
             Text(
                 modifier = Modifier.align(Alignment.Center),
-                text = deviceInfo?.name ?: "NA",
+                text = deviceInfo?.name ?: stringResource(R.string.unknown_device),
                 style = MaterialTheme.typography.headlineLarge
             )
         }
         Text(
             modifier = Modifier.align(Alignment.CenterHorizontally),
-            text = deviceInfo?.longName ?: "NA",
+            text = deviceInfo?.longName ?: stringResource(R.string.unknown_device),
             style = MaterialTheme.typography.bodyMedium
         )
         Row(
@@ -269,12 +329,12 @@ fun BatteryView(
         ) {
             Spacer(Modifier.weight(1f))
             Text(
-                text = "SOC: ${cellInfo.stateOfCharge}%",
+                text = stringResource(R.string.battery_soc, cellInfo.stateOfCharge),
                 style = MaterialTheme.typography.displaySmall
             )
             Spacer(Modifier.weight(1f))
             Text(
-                text = "C: ${cellInfo.maxCapacity} Ah",
+                text = stringResource(R.string.battery_capacity, cellInfo.maxCapacity),
                 style = MaterialTheme.typography.displaySmall
             )
             Spacer(Modifier.weight(1f))
@@ -283,22 +343,28 @@ fun BatteryView(
             modifier = Modifier.align(Alignment.CenterHorizontally),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            val chargingText = if (cellInfo.chargingEnabled) "On" else "Off"
+            val chargingText = if (cellInfo.chargingEnabled) {
+                stringResource(R.string.state_on)
+            } else {
+                stringResource(R.string.state_off)
+            }
             Text(
-                text = "Charging: $chargingText",
+                text = stringResource(R.string.battery_charging, chargingText),
                 style = MaterialTheme.typography.bodyLarge
             )
-            val dischargingText = if (cellInfo.dischargingEnabled) "On" else "Off"
+            val dischargingText = if (cellInfo.dischargingEnabled) {
+                stringResource(R.string.state_on)
+            } else {
+                stringResource(R.string.state_off)
+            }
             Text(
-                text = "Discharging: $dischargingText",
+                text = stringResource(R.string.battery_discharging, dischargingText),
                 style = MaterialTheme.typography.bodyLarge
             )
         }
         if (cellInfo.errorList.isNotEmpty()) {
             Spacer(Modifier.height(12.dp))
-            val errorMessage = remember(cellInfo) {
-                cellInfo.errorList.joinToString()
-            }
+            val errorMessage = localizedBmsErrors(cellInfo.errorList)
             Text(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 text = errorMessage,
@@ -311,7 +377,8 @@ fun BatteryView(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                "T1: %.1f°C T2: %.1f°C Mos: %.1f°C".format(
+                stringResource(
+                    R.string.battery_temperatures,
                     cellInfo.temp0,
                     cellInfo.temp1,
                     cellInfo.tempMos
@@ -321,7 +388,7 @@ fun BatteryView(
         Spacer(Modifier.height(12.dp))
         Text(
             modifier = Modifier.align(Alignment.CenterHorizontally),
-            text = "Cell voltages",
+            text = stringResource(R.string.cell_voltages),
             style = MaterialTheme.typography.titleMedium
         )
         Row(
@@ -332,7 +399,7 @@ fun BatteryView(
                 Icon(
                     modifier = Modifier.size(18.dp),
                     imageVector = Icons.Default.ArrowDownward,
-                    contentDescription = "min"
+                    contentDescription = stringResource(R.string.cell_min_desc)
                 )
                 val cellMinIndex = cellInfo.cellMinIndex
                 val cellMinVoltage = cellInfo.cellVoltages[cellMinIndex]
@@ -342,7 +409,7 @@ fun BatteryView(
                 Icon(
                     modifier = Modifier.size(18.dp),
                     imageVector = Icons.Default.ArrowUpward,
-                    contentDescription = "max"
+                    contentDescription = stringResource(R.string.cell_max_desc)
                 )
                 val cellMaxIndex = cellInfo.cellMaxIndex
                 val cellMaxVoltage = cellInfo.cellVoltages[cellMaxIndex]
@@ -356,7 +423,10 @@ fun BatteryView(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "Balancer: ${cellInfo.balanceState}"
+                text = stringResource(
+                    R.string.balancer_label,
+                    localizedBalanceState(cellInfo.balanceState)
+                )
             )
         }
 
@@ -470,7 +540,7 @@ fun BatteryWidget(
         }
         Text(
             modifier = Modifier.align(Alignment.CenterHorizontally),
-            text = "SOC: ${batteryInfo.stateOfCharge}%",
+            text = stringResource(R.string.battery_soc, batteryInfo.stateOfCharge),
             style = MaterialTheme.typography.displaySmall
         )
         Spacer(Modifier.height(12.dp))
@@ -482,7 +552,7 @@ fun BatteryWidget(
                 Icon(
                     modifier = Modifier.size(18.dp),
                     imageVector = Icons.Default.ArrowDownward,
-                    contentDescription = "min"
+                    contentDescription = stringResource(R.string.cell_min_desc)
                 )
                 val cellMinIndex = batteryInfo.cellMinIndex
                 val cellMinVoltage = batteryInfo.cellVoltages[cellMinIndex]
@@ -492,7 +562,7 @@ fun BatteryWidget(
                 Icon(
                     modifier = Modifier.size(18.dp),
                     imageVector = Icons.Default.ArrowUpward,
-                    contentDescription = "max"
+                    contentDescription = stringResource(R.string.cell_max_desc)
                 )
                 val cellMaxIndex = batteryInfo.cellMaxIndex
                 val cellMaxVoltage = batteryInfo.cellVoltages[cellMaxIndex]

@@ -38,9 +38,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import de.drick.bmsmonitor.R
 import de.drick.bmsmonitor.bms_adapter.GeneralCellInfo
 import de.drick.bmsmonitor.bms_adapter.GeneralDeviceInfo
 import de.drick.bmsmonitor.locationFlow
@@ -234,7 +236,7 @@ private fun MainData(
             Icon(
                 modifier = Modifier.size(42.dp),
                 imageVector = getSocIcon(batteryInfo.stateOfCharge),
-                contentDescription = "Battery icon"
+                contentDescription = stringResource(R.string.battery_icon)
             )
             Text(
                 text = socText,
@@ -279,7 +281,7 @@ private fun MainData(
                 Icon(
                     modifier = Modifier.size(18.dp),
                     imageVector = Icons.Default.ArrowDownward,
-                    contentDescription = "min"
+                    contentDescription = stringResource(R.string.cell_min_desc)
                 )
                 val cellMinIndex = batteryInfo.cellMinIndex
                 val cellMinVoltage = batteryInfo.cellVoltages[cellMinIndex]
@@ -289,7 +291,7 @@ private fun MainData(
                 Icon(
                     modifier = Modifier.size(18.dp),
                     imageVector = Icons.Default.ArrowUpward,
-                    contentDescription = "max"
+                    contentDescription = stringResource(R.string.cell_max_desc)
                 )
                 val cellMaxIndex = batteryInfo.cellMaxIndex
                 val cellMaxVoltage = batteryInfo.cellVoltages[cellMaxIndex]
@@ -303,7 +305,8 @@ private fun MainData(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                "T1: %.1f°C T2: %.1f°C Mos: %.1f°C".format(
+                stringResource(
+                    R.string.battery_temperatures,
                     batteryInfo.temp0,
                     batteryInfo.temp1,
                     batteryInfo.tempMos

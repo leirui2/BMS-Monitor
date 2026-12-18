@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">BMS 监控</string>
+
+    <!-- 权限 -->
+    <string name="permissions_title">权限检查</string>
+    <string name="permission_bluetooth_status">蓝牙已启用：%1$s</string>
+    <string name="permission_status_yes">是</string>
+    <string name="permission_status_no">否</string>
+    <string name="permission_enable_bluetooth">启用蓝牙</string>
+    <string name="permission_allow_scan">允许扫描蓝牙设备</string>
+    <string name="permission_allow_connect">允许连接蓝牙设备</string>
+    <string name="permission_allow_location">允许精确位置权限以记录位置</string>
+    <string name="permission_all_granted">已授予所有权限</string>
+
+    <!-- 主界面和扫描 -->
+    <string name="recordings_title">录制记录</string>
+    <string name="add_new_device">添加新设备</string>
+    <string name="select_recording_placeholder">选择一条录制记录查看详情</string>
+    <string name="scanning">正在扫描…</string>
+    <string name="scanned_device">%1$s（%2$s）信号：%3$d</string>
+
+    <!-- 电池详情和车辆视图 -->
+    <string name="connection_state_label">连接状态：%1$s</string>
+    <string name="connection_state_connected">已连接</string>
+    <string name="connection_state_connecting">连接中</string>
+    <string name="connection_state_disconnecting">断开中</string>
+    <string name="connection_state_disconnected">已断开</string>
+    <string name="no_values_received">尚未收到数据。</string>
+    <string name="unknown_device">未知</string>
+    <string name="start_recording">开始录制</string>
+    <string name="stop_recording">停止录制</string>
+    <string name="mark_unmark_device">标记/取消标记设备</string>
+    <string name="mode_switch">切换显示模式</string>
+    <string name="battery_soc">SOC：%1$d%%</string>
+    <string name="battery_capacity">容量：%1$s Ah</string>
+    <string name="battery_charging">充电：%1$s</string>
+    <string name="battery_discharging">放电：%1$s</string>
+    <string name="state_on">开启</string>
+    <string name="state_off">关闭</string>
+    <string name="battery_temperatures">T1：%1$.1f°C  T2：%2$.1f°C  MOS：%3$.1f°C</string>
+    <string name="cell_voltages">单体电压</string>
+    <string name="cell_min_desc">最低</string>
+    <string name="cell_max_desc">最高</string>
+    <string name="balancer_label">均衡器：%1$s</string>
+    <string name="balance_state_charging">充电中</string>
+    <string name="balance_state_discharging">放电中</string>
+    <string name="balance_state_balancing">均衡中</string>
+    <string name="battery_icon">电池图标</string>
+    <string name="play_pause">播放/暂停</string>
+
+    <!-- 录制记录 -->
+    <string name="recording_voltage_stats">起始 %1$.1f V - 结束 %2$.1f V Δ %3$.1f V 最低：%4$.1f V 最高：%5$.1f V 平均：%6$.1f V</string>
+    <string name="recording_current_stats">电流 最低：%1$.1f A 最高：%2$.1f A 平均：%3$.1f A</string>
+    <string name="recording_power_stats">功率 最低：%1$.0f W 最高：%2$.0f W 平均：%3$.0f W</string>
+    <string name="statistics_title">统计</string>
+    <string name="playback_title">回放</string>
+    <string name="recording_speed_stats">平均：%1$.0f km/h 最高：%2$.0f km/h</string>
+    <string name="recording_power_range">最低：%1$.0f W 最高：%2$.0f W 平均：%3$.0f</string>
+    <string name="recording_power">功率：%1$.0f W</string>
+
+    <!-- 录制通知 -->
+    <string name="recording_channel_name">录制状态</string>
+    <string name="recording_notification_title">正在录制 BMS…</string>
+    <string name="recording_notification_text">正在记录 BMS 数据</string>
+
+    <!-- BMS 告警 -->
+    <string name="bms_error_charge_over_temp">充电过温</string>
+    <string name="bms_error_charge_under_temp">充电低温</string>
+    <string name="bms_error_cpu_aux_anomaly">CPU 辅助异常</string>
+    <string name="bms_error_cell_under_voltage">单体欠压</string>
+    <string name="bms_error_0x0010">错误 0x00 0x10</string>
+    <string name="bms_error_0x0020">错误 0x00 0x20</string>
+    <string name="bms_error_0x0040">错误 0x00 0x40</string>
+    <string name="bms_error_0x0080">错误 0x00 0x80</string>
+    <string name="bms_error_sample_wire_resistance">采样线电阻过大</string>
+    <string name="bms_error_0x0200">错误 0x02 0x00</string>
+    <string name="bms_error_cell_count">单体数量与设置不一致</string>
+    <string name="bms_error_current_sensor_anomaly">电流传感器异常</string>
+    <string name="bms_error_cell_over_voltage">单体过压</string>
+    <string name="bms_error_0x2000">错误 0x20 0x00</string>
+    <string name="bms_error_charge_over_current">充电过流保护</string>
+    <string name="bms_error_0x8000">错误 0x80 0x00</string>
+</resources>

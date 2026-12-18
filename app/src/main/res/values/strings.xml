@@ -1,3 +1,83 @@
 <resources>
     <string name="app_name">BMS Monitor</string>
+
+    <!-- Permissions -->
+    <string name="permissions_title">Permissions</string>
+    <string name="permission_bluetooth_status">Bluetooth is enabled: %1$s</string>
+    <string name="permission_status_yes">Yes</string>
+    <string name="permission_status_no">No</string>
+    <string name="permission_enable_bluetooth">Enable bluetooth</string>
+    <string name="permission_allow_scan">Allow scanning for bluetooth devices</string>
+    <string name="permission_allow_connect">Allow connecting bluetooth devices</string>
+    <string name="permission_allow_location">Allow fine location permission to record location</string>
+    <string name="permission_all_granted">All permissions granted :-D</string>
+
+    <!-- Main screen and scanner -->
+    <string name="recordings_title">Recordings</string>
+    <string name="add_new_device">Add new device</string>
+    <string name="select_recording_placeholder">Select a recording to view details</string>
+    <string name="scanning">Scanning...</string>
+    <string name="scanned_device">%1$s (%2$s) rssi: %3$d</string>
+
+    <!-- Battery detail and vehicle view -->
+    <string name="connection_state_label">Connection state: %1$s</string>
+    <string name="connection_state_connected">Connected</string>
+    <string name="connection_state_connecting">Connecting</string>
+    <string name="connection_state_disconnecting">Disconnecting</string>
+    <string name="connection_state_disconnected">Disconnected</string>
+    <string name="no_values_received">No values received yet.</string>
+    <string name="unknown_device">N/A</string>
+    <string name="start_recording">Start recording</string>
+    <string name="stop_recording">Stop recording</string>
+    <string name="mark_unmark_device">Mark / Unmark device</string>
+    <string name="mode_switch">Mode switch</string>
+    <string name="battery_soc">SOC: %1$d%%</string>
+    <string name="battery_capacity">C: %1$s Ah</string>
+    <string name="battery_charging">Charging: %1$s</string>
+    <string name="battery_discharging">Discharging: %1$s</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
+    <string name="battery_temperatures">T1: %1$.1f°C T2: %2$.1f°C Mos: %3$.1f°C</string>
+    <string name="cell_voltages">Cell voltages</string>
+    <string name="cell_min_desc">min</string>
+    <string name="cell_max_desc">max</string>
+    <string name="balancer_label">Balancer: %1$s</string>
+    <string name="balance_state_charging">Charging</string>
+    <string name="balance_state_discharging">Discharging</string>
+    <string name="balance_state_balancing">Balancing</string>
+    <string name="battery_icon">Battery icon</string>
+    <string name="play_pause">Play/Pause</string>
+
+    <!-- Recordings -->
+    <string name="recording_voltage_stats">%1$.1f V - %2$.1f V Δ %3$.1f V min: %4$.1f V max: %5$.1f V avg: %6$.1f V</string>
+    <string name="recording_current_stats">Current min: %1$.1f A max: %2$.1f A avg: %3$.1f A</string>
+    <string name="recording_power_stats">Power min: %1$.0f W max: %2$.0f W avg: %3$.0f W</string>
+    <string name="statistics_title">Statistics</string>
+    <string name="playback_title">Playback</string>
+    <string name="recording_speed_stats">avg: %1$.0f km/h max: %2$.0f km/h</string>
+    <string name="recording_power_range">min: %1$.0f W max: %2$.0f W avg: %3$.0f</string>
+    <string name="recording_power">Power: %1$.0f W</string>
+
+    <!-- Recording notification -->
+    <string name="recording_channel_name">Recording state</string>
+    <string name="recording_notification_title">Recording bms...</string>
+    <string name="recording_notification_text">Recording bms data in progress</string>
+
+    <!-- BMS warnings -->
+    <string name="bms_error_charge_over_temp">Charge over temperature</string>
+    <string name="bms_error_charge_under_temp">Charge under temperature</string>
+    <string name="bms_error_cpu_aux_anomaly">CPU AUX Anomaly</string>
+    <string name="bms_error_cell_under_voltage">Cell under voltage</string>
+    <string name="bms_error_0x0010">Error 0x00 0x10</string>
+    <string name="bms_error_0x0020">Error 0x00 0x20</string>
+    <string name="bms_error_0x0040">Error 0x00 0x40</string>
+    <string name="bms_error_0x0080">Error 0x00 0x80</string>
+    <string name="bms_error_sample_wire_resistance">Sample-wire resistance too large</string>
+    <string name="bms_error_0x0200">Error 0x02 0x00</string>
+    <string name="bms_error_cell_count">Cell count is not equal to settings</string>
+    <string name="bms_error_current_sensor_anomaly">Current sensor anomaly</string>
+    <string name="bms_error_cell_over_voltage">Cell over voltage</string>
+    <string name="bms_error_0x2000">Error 0x20 0x00</string>
+    <string name="bms_error_charge_over_current">Charge over current protection</string>
+    <string name="bms_error_0x8000">Error 0x80 0x00</string>
 </resources>

@@ -17,9 +17,11 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import de.drick.bmsmonitor.R
 import de.drick.bmsmonitor.bluetooth.BTDeviceInfo
 import de.drick.bmsmonitor.bluetooth.ComposeBluetoothLeScanner
 import de.drick.bmsmonitor.bms_adapter.BmsAdapter
@@ -74,7 +76,7 @@ fun BluetoothLEScannerView(
     onDeviceSelected: (deviceAddress: String) -> Unit
 ) {
     Column(modifier) {
-        Text("Scanning...")
+        Text(stringResource(R.string.scanning))
         Spacer(Modifier.height(8.dp))
         LazyColumn(
             modifier = Modifier.weight(1f)
@@ -98,7 +100,12 @@ fun BluetoothDeviceInfoView(
 ) {
     Text(
         modifier = modifier.clickable(onClick = onClick).padding(4.dp),
-        text = "${deviceInfo.name} (${deviceInfo.address}) rssi: ${deviceInfo.rssi}"
+        text = stringResource(
+            R.string.scanned_device,
+            deviceInfo.name,
+            deviceInfo.address,
+            deviceInfo.rssi
+        )
     )
 }
 

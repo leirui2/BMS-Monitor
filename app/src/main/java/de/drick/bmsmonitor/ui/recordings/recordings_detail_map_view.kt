@@ -36,9 +36,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import de.drick.bmsmonitor.R
 import de.drick.bmsmonitor.bms_adapter.GeneralCellInfo
 import de.drick.bmsmonitor.repository.LocationPoint
 import de.drick.bmsmonitor.repository.RecordEntry
@@ -163,7 +165,7 @@ fun RecordingsMapViewData(
     ) {
         Text(
             modifier = Modifier.fillMaxWidth(),
-            text = "Statistics",
+            text = stringResource(R.string.statistics_title),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleMedium
         )
@@ -173,12 +175,13 @@ fun RecordingsMapViewData(
         val distanceText = remember(data) {
             "%.0f km".format(data.distanceMeters / 1000f)
         }
-        val speedText = remember(data) {
-            "avg: %.0f km/h max: %.0f km/h".format(data.avgSpeed, data.maxSpeed)
-        }
-        val powerText = remember(data) {
-            "min: %.0f W max: %.0f W avg: %.0f".format( data.maxPower * -1f, data.minPower * -1f, data.avgPower * -1f)
-        }
+        val speedText = stringResource(R.string.recording_speed_stats, data.avgSpeed, data.maxSpeed)
+        val powerText = stringResource(
+            R.string.recording_power_range,
+            data.maxPower * -1f,
+            data.minPower * -1f,
+            data.avgPower * -1f
+        )
         val consumption = remember(data) {
             val wattHourConsumed = data.avgPower * data.duration.inWholeSeconds / -3600f
             val wattHourPerMeter = wattHourConsumed / data.distanceMeters
@@ -227,7 +230,7 @@ fun RecordingsMapViewData(
         
         Text(
             modifier = Modifier.fillMaxWidth(),
-            text = "Playback",
+            text = stringResource(R.string.playback_title),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleMedium
         )
@@ -252,12 +255,16 @@ fun RecordingsMapViewData(
             modifier = Modifier.padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            val powerText = remember(record) {
-                "Power: %.0f W".format(record.voltage * record.current * -1f)
-            }
+            val powerText = stringResource(
+                R.string.recording_power,
+                record.voltage * record.current * -1f
+            )
             val socText = "%.0f%%".format(record.soc)
             val socIcon = getSocIcon(record.soc.roundToInt())
-            Icon(imageVector = socIcon, contentDescription = "Battery icon")
+            Icon(
+                imageVector = socIcon,
+                contentDescription = stringResource(R.string.battery_icon)
+            )
             Text(socText)
             Spacer(Modifier.width(8.dp))
             Text(powerText)
@@ -303,7 +310,7 @@ fun PlayerControlBar(
             Icon(
                 modifier = Modifier.size(48.dp),
                 imageVector = controlButtonState.icon,
-                contentDescription = "Play/Pause",
+                contentDescription = stringResource(R.string.play_pause),
             )
         }
         Slider(

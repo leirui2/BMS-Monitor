@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -47,6 +48,7 @@ import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
 import com.patrykandpatrick.vico.core.cartesian.data.lineSeries
 import com.patrykandpatrick.vico.core.cartesian.layer.LineCartesianLayer
+import de.drick.bmsmonitor.R
 import de.drick.bmsmonitor.bms_adapter.BmsType
 import de.drick.bmsmonitor.bms_adapter.GeneralCellInfo
 import de.drick.bmsmonitor.repository.HeaderData
@@ -260,20 +262,18 @@ fun RecordingsDetailData(
 
         }
         Row {
-            val voltageText = remember {
-                val min = dataList.minOf { it.voltage }
-                val max = dataList.maxOf { it.voltage }
-                val avg = dataList.averageOf { it.voltage }
-                "%.1f V - %.1f V Δ %.1f V min: %.1f V max: %.1f V avg: %.1f V"
-                    .format(
-                        first.voltage,
-                        last.voltage,
-                        last.voltage - first.voltage,
-                        min,
-                        max,
-                        avg
-                    )
-            }
+            val min = remember(dataList) { dataList.minOf { it.voltage } }
+            val max = remember(dataList) { dataList.maxOf { it.voltage } }
+            val avg = remember(dataList) { dataList.averageOf { it.voltage } }
+            val voltageText = stringResource(
+                R.string.recording_voltage_stats,
+                first.voltage,
+                last.voltage,
+                last.voltage - first.voltage,
+                min,
+                max,
+                avg
+            )
             Icon(
                 imageVector = Icons.Default.Bolt,
                 contentDescription = null
@@ -282,24 +282,18 @@ fun RecordingsDetailData(
             //Icon(imageVector = Icons.Default., contentDescription = )
         }
         Row {
-            val currentText = remember {
-                val avg = dataList.averageOf { it.current }
-                val min = dataList.minOf { it.current }
-                val max = dataList.maxOf { it.current }
-                "Current min: %.1f A max: %.1f A  avg %.1f A"
-                    .format(min, max, avg)
-            }
+            val avg = remember(dataList) { dataList.averageOf { it.current } }
+            val min = remember(dataList) { dataList.minOf { it.current } }
+            val max = remember(dataList) { dataList.maxOf { it.current } }
+            val currentText = stringResource(R.string.recording_current_stats, min, max, avg)
             Text(currentText)
         }
         Row {
-            val currentText = remember {
-                val avgW = dataList.averageOf { it.current * it.voltage }
-                val minW = dataList.minOf { it.current * it.voltage }
-                val maxW = dataList.maxOf { it.current * it.voltage }
-                "Power min: %.0f W max: %.0f W avg: %.0f W"
-                    .format(minW,  maxW, avgW)
-            }
-            Text(currentText)
+            val avgW = remember(dataList) { dataList.averageOf { it.current * it.voltage } }
+            val minW = remember(dataList) { dataList.minOf { it.current * it.voltage } }
+            val maxW = remember(dataList) { dataList.maxOf { it.current * it.voltage } }
+            val powerText = stringResource(R.string.recording_power_stats, minW, maxW, avgW)
+            Text(powerText)
         }
     }
 }

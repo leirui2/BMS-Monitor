@@ -24,12 +24,14 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import de.drick.bmsmonitor.R
 import de.drick.bmsmonitor.ui.recordings.RecordingsDetailView
 import de.drick.bmsmonitor.ui.recordings.RecordingsView
 import de.drick.bmsmonitor.ui.theme.BMSMonitorTheme
@@ -109,32 +111,36 @@ fun PermissionView(
     onRequestPermissions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val bluetoothStatusText = stringResource(
+        if (isBluetoothEnabled) R.string.permission_status_yes
+        else R.string.permission_status_no
+    )
     Column(modifier) {
-        Text(text = "Hello World!")
-        Text("Bluetooth is enabled: $isBluetoothEnabled")
+        Text(text = stringResource(R.string.permissions_title))
+        Text(stringResource(R.string.permission_bluetooth_status, bluetoothStatusText))
         when {
             isBluetoothEnabled.not() -> {
                 Button(onClick = onEnableBluetooth) {
-                    Text("Enable bluetooth")
+                    Text(stringResource(R.string.permission_enable_bluetooth))
                 }
             }
             hasScanPermission.not() -> {
                 Button(onClick = onRequestPermissions) {
-                    Text("Allow scanning for bluetooth devices")
+                    Text(stringResource(R.string.permission_allow_scan))
                 }
             }
             hasConnectPermission.not() -> {
                 Button(onClick = onRequestPermissions) {
-                    Text("Allow connecting bluetooth devices")
+                    Text(stringResource(R.string.permission_allow_connect))
                 }
             }
             hasLocationPermission.not() -> {
                 Button(onClick = onRequestPermissions) {
-                    Text("Allow fine location permission to record location")
+                    Text(stringResource(R.string.permission_allow_location))
                 }
             }
             else -> {
-                Text("All permissions granted :-D")
+                Text(stringResource(R.string.permission_all_granted))
             }
         }
     }
@@ -263,7 +269,7 @@ fun MainScreen(
             entry<RecordingsRoute>(
                 metadata = ListDetailSceneStrategy.listPane(
                     detailPlaceholder = {
-                        Text("Select a recording to view details")
+                        Text(stringResource(R.string.select_recording_placeholder))
                     }
                 )
             ) {

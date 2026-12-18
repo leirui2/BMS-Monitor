@@ -30,9 +30,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import de.drick.bmsmonitor.R
 import de.drick.bmsmonitor.bluetooth.BTDeviceInfo
 import de.drick.bmsmonitor.repository.DeviceInfoData
 import de.drick.bmsmonitor.ui.theme.BMSMonitorTheme
@@ -116,13 +118,13 @@ fun MainView(
             item {
                 Row {
                     Button(onClick = { onAction(MainUIAction.ShowRecordings) }) {
-                        Text("Recordings")
+                        Text(stringResource(R.string.recordings_title))
                     }
                     Spacer(Modifier.weight(1f))
                     Button(onClick = {
                         onAction(MainUIAction.ShowScan)
                     }) {
-                        Text("Add new device")
+                        Text(stringResource(R.string.add_new_device))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
